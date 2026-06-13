@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Naziya ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(270deg, #1b0033, #4a0072, #ff4d6d, #6a00ff);
+  background-size: 600% 600%;
+  animation: gradientMove 10s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.card {
+  background: rgba(255,255,255,0.95);
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 540px;
+  width: 90%;
+  height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  text-align: center;
+}
+
+.hidden { display: none; }
+
+h1 { color: #6a0572; }
+
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  margin: 10px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.primary {
+  background: linear-gradient(45deg,#ff4d6d,#a855f7);
+  color: white;
+}
+
+.secondary { background: #eee; }
+
+.more-btn {
+  margin-top: 20px;
+  background: linear-gradient(45deg,#ff4d6d,#ff8fa3);
+  color: white;
+  font-weight: bold;
+}
+
+button:hover { transform: scale(1.1); }
+
+.letter, .games {
+  display: none;
+  margin-top: 20px;
+  text-align: left;
+  line-height: 1.6;
+}
+
+.hearts { position:absolute; width:100%; height:100%; pointer-events:none; }
+.heart { position:absolute; animation: float 6s infinite; color:white; }
+
+@keyframes float {
+  0%{transform:translateY(100vh);opacity:0}
+  50%{opacity:1}
+  100%{transform:translateY(-10vh);opacity:0}
+}
+</style>
+</head>
+<body>
+
+<div class="hearts"></div>
+
+<!-- ✅ AUDIO -->
+<audio id="bgMusic" src="Saiyaara.mp3"></audio>
+
+<!-- MAIN CARD -->
+<div class="card" id="mainCard">
+  <h1>Dear Naziya Parveen ❤️</h1>
+  <p>I know I hurt you… but please give me one chance to make you smile 😊</p>
+
+  <button class="primary" onclick="startMusic(); show('letter')">💌 Read My Apology</button>
+  <button class="secondary" onclick="show('games')">🎮 Play Something Cute</button>
+
+  <!-- ✅ FULL ORIGINAL TEXT (UNCHANGED) -->
+  <div class="letter" id="letter">
+    <p>🌙 Bismillah-ir-Rahman-ir-Raheem</p>
+
+    <p><strong>My dearest Naziya,</strong> 💖</p>
+
+    <p>I am truly, deeply sorry… from the very bottom of my heart 💔 Every word I said that hurt you keeps coming back to me, and I regret it every single moment 😔</p>
+
+    <p>You mean more to me than I can ever express 💞 And knowing that I became the reason for your pain… it breaks me inside 😞</p>
+
+    <p>Allah knows what is in my heart 🤍 and He knows that my heart sincerely belongs to you 💫 I love you with honesty, purity, and everything that I am ❤️</p>
+
+    <p>I need you to understand… I was not myself that moment 😣 My thoughts were not clear, my emotions were out of control… and I said something I should never have said 🥺 That one harsh word… I know how deeply it hurt you, and I truly hate myself for it 💔</p>
+
+    <p>After that, I couldn’t find peace… I kept thinking about you and the pain I caused 😢 Every second was filled with regret, guilt, and fear — fear of losing you 😭 Because the truth is… I cannot imagine my life without you 🫶</p>
+
+    <p>Please forgive me… not because I deserve it, but because my love for you is real ❤️‍🩹 I truly want to make things right 🤲 I miss you so much… more than words can ever explain 💔</p>
+
+    <p>I promise I’ll be more patient, more careful, and more mindful of my words and actions 💯 You are precious to me 💎 and I never want to be the reason for your pain again 🙏</p>
+
+    <p>Please come back to me… you are the peace my heart is still waiting for 💖</p>
+
+    <p style="color:#ff4d6d;font-weight:bold">Forever yours Siddique❤️ 🥺</p>
+
+    <!-- ✅ ONLY ADDITION -->
+    <button class="more-btn" onclick="openSecond()">😢 Read Something More You Don’t Know 💔</button>
+  </div>
+
+  <div class="games" id="games">
+    <p>Pick one 😊</p>
+    <button onclick="alert('I love you sooo much ❤️🥺')">🌹 Tap Me</button>
+    <button onclick="alert('You are my happiness 💖✨')">💖 Surprise</button>
+    <button onclick="runaway(this)">❌ Don’t Forgive</button>
+    <button onclick="alert('Thank you… you made me the happiest ❤️😭')">✅ Forgive Me</button>
+  </div>
+</div>
+
+<!-- ✅ SECOND LETTER (ADDED ONLY) -->
+<div class="card hidden" id="secondCard">
+  <h2>💔 Something You Didn’t Know...</h2>
+
+  <p>Even after saying all this… something still hurts inside 😢</p>
+  <p>I didn’t tell you earlier… because I was afraid 🥺</p>
+  <p>The fear of losing you… it scares me more than anything 😭</p>
+  <p>You’re not just my love… you’re my peace, my home ❤️</p>
+
+  <p style="color:#ff4d6d;font-weight:bold">I’m still waiting… only for you 🤍</p>
+
+  <button class="primary" onclick="goBack()">⬅️ Go Back</button>
+</div>
+
+<script>
+function startMusic(){
+  document.getElementById('bgMusic').play().catch(()=>{});
+}
+
+function show(id){
+  document.getElementById('letter').style.display='none';
+  document.getElementById('games').style.display='none';
+  document.getElementById(id).style.display='block';
+}
+
+function openSecond(){
+  document.getElementById('mainCard').classList.add('hidden');
+  document.getElementById('secondCard').classList.remove('hidden');
+}
+
+function goBack(){
+  document.getElementById('secondCard').classList.add('hidden');
+  document.getElementById('mainCard').classList.remove('hidden');
+}
+
+function runaway(btn){
+  btn.style.position='absolute';
+  btn.style.left = Math.random()*80 + '%';
+  btn.style.top = Math.random()*80 + '%';
+}
+
+for(let i=0;i<25;i++){
+  let h=document.createElement('div');
+  h.innerHTML='❤';
+  h.className='heart';
+  h.style.left=Math.random()*100+'vw';
+  h.style.animationDuration=(3+Math.random()*3)+'s';
+  document.querySelector('.hearts').appendChild(h);
+}
+</script>
+
+</body>
+</html>
